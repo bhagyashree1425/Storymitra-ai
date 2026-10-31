@@ -3,180 +3,220 @@
 <html lang="mr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="StoryMitra AI - मराठी कथा, कार्टून स्टोरी आणि व्हिडिओ स्क्रिप्ट कल्पना.">
-<title>StoryMitra AI - Stories & AI Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoryMitra AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#101426;color:white;padding:16px;line-height:1.6}
-main{max-width:700px;margin:auto}
-h1,h2{color:#a78bfa}
-p{color:#d1d5db}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
-a{color:#c4b5fd}
-nav a{background:#202942;padding:8px 10px;border-radius:8px}
-input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:9px;font-size:16px}
-input,select{background:#202942;color:white;border:1px solid #59627a}
-button{background:#8b5cf6;color:white;border:0;font-weight:bold}
-.card{background:#1b2340;padding:16px;border-radius:14px;margin:16px 0}
-.story{white-space:pre-wrap;line-height:1.7}
-footer{border-top:1px solid #59627a;margin-top:24px;padding-top:12px}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f0ff;color:#29213b}
+header{background:linear-gradient(120deg,#673ab7,#a044ff);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0 0 8px}
+main{max-width:650px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:15px;margin-bottom:17px;box-shadow:0 3px 12px #0001}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{border:0;border-radius:9px;padding:12px 16px;background:#713ac5;color:white;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#eee;color:#333}
+.story{white-space:pre-wrap;line-height:1.8;font-size:16px}
+.item{padding:12px;border-bottom:1px solid #ddd}
+.small{font-size:13px;color:#777}
 </style>
 </head>
 <body>
-<main>
+
 <header>
 <h1>📚 StoryMitra AI</h1>
-<p>मराठी कथा, कार्टून स्टोरी आणि व्हिडिओ कल्पनांचे व्यासपीठ.</p>
-<nav>
-<a href="#stories">कथा तयार करा</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact Us</a>
-<a href="#privacy">Privacy Policy</a>
-</nav>
+<p>तुमच्या कल्पनेतून सुंदर कथा तयार करा!</p>
 </header>
 
-<section id="stories" class="card">
-<h2>✨ Story Generator</h2>
-<label for="topic">कथेचा विषय</label>
-<input id="topic" placeholder="उदा. शूर ससा">
+<main>
+<div class="card">
+<h2>✨ AI Story Generator</h2>
 
-<label for="lang">भाषा</label>
-<select id="lang">
+<label>कथेचा विषय</label>
+<input id="topic" placeholder="उदा. जादुई जंगलातील राजकुमारी">
+
+<label>कथेची भाषा</label>
+<select id="language">
 <option value="Marathi">मराठी</option>
-<option value="English">English</option>
 <option value="Hindi">हिंदी</option>
+<option value="English">English</option>
+<option value="Gujarati">ગુજરાતી</option>
+<option value="Tamil">Tamil</option>
+<option value="Telugu">Telugu</option>
+<option value="Bengali">Bengali</option>
+<option value="Kannada">Kannada</option>
+<option value="Malayalam">Malayalam</option>
+<option value="Urdu">Urdu</option>
+<option value="Punjabi">Punjabi</option>
+<option value="French">French</option>
+<option value="Spanish">Spanish</option>
+<option value="German">German</option>
+<option value="Japanese">Japanese</option>
+<option value="Arabic">Arabic</option>
 </select>
 
-<button onclick="makeStory()">कथा तयार करा</button>
-<p id="status" aria-live="polite"></p>
-<div id="result" class="story"></div>
-<button id="saveBtn" hidden onclick="saveStory()">💾 कथा Save करा</button>
-</section>
+<label>कथेचा प्रकार</label>
+<select id="style">
+<option value="Cartoon">Cartoon Story</option>
+<option value="Anime">Japanese Anime</option>
+<option value="Moral">Moral Story</option>
+<option value="Fantasy">Fantasy</option>
+<option value="Love">Love Story</option>
+<option value="Adventure">Adventure</option>
+<option value="Comedy">Comedy</option>
+<option value="Horror">Horror</option>
+</select>
 
-<section class="card">
-<h2>📖 Saved Stories / History</h2>
+<label>कथेची लांबी</label>
+<select id="length">
+<option value="Short">Short</option>
+<option value="Medium" selected>Medium</option>
+<option value="Long">Long</option>
+</select>
+
+<button id="generate" onclick="generateStory()">✨ कथा तयार करा</button>
+<p id="status" class="small"></p>
+</div>
+
+<div class="card">
+<h2>📖 तुमची कथा</h2>
+<div id="result" class="story">तुमची कथा इथे दिसेल.</div>
+<button id="save" onclick="saveStory()" style="display:none">💾 Save Story</button>
+</div>
+
+<div class="card">
+<h2>📚 Saved Stories</h2>
 <div id="history"></div>
-<button onclick="clearHistory()">सर्व History हटवा</button>
-</section>
-
-<section id="about" class="card">
-<h2>About Us</h2>
-<p>StoryMitra AI हे कथा, कार्टून स्टोरी आणि व्हिडिओ स्क्रिप्टच्या कल्पना तयार करण्यासाठी बनवलेले व्यासपीठ आहे. वाचक आणि नवोदित निर्मात्यांना सर्जनशील कल्पना मिळाव्यात हा आमचा उद्देश आहे.</p>
-<p>सध्या उपलब्ध कथा जनरेटर हा डेमो आहे. तो विषयावर आधारित नमुना कथा तयार करतो; तो खऱ्या AI सेवेशी जोडलेला नाही.</p>
-</section>
-
-<section id="contact" class="card">
-<h2>Contact Us</h2>
-<p>वेबसाइटविषयी सूचना किंवा प्रश्न असल्यास वेबसाइटच्या मालकाशी संपर्क साधा.</p>
-<p>संपर्क ईमेल येथे जोडा: <strong>dhamebhagyashree89@gmail.com </strong></p>
-</section>
-
-<section id="privacy" class="card">
-<h2>Privacy Policy</h2>
-<p>ही वेबसाइट कथा तयार करण्यासाठी तुम्ही दिलेला विषय आणि भाषा वापरते.</p>
-<p>Save History सुविधा या ब्राउझरच्या local storage मध्ये कथा जतन करते. त्या त्याच ब्राउझरमधून पाहता किंवा हटवता येतात. ब्राउझरचा डेटा हटवल्यास सेव्ह केलेल्या कथा नष्ट होऊ शकतात.</p>
-<p>सध्या या डेमोमध्ये कथा तयार करण्यासाठी बाह्य AI API जोडलेली नाही. भविष्यात जाहिराती किंवा इतर सेवा जोडल्यास, त्यांचे डेटा संकलन आणि वापर याबद्दल ही पॉलिसी अद्ययावत केली जाईल.</p>
-<p>प्रश्नांसाठी वेबसाइटच्या मालकाचा संपर्क पत्ता येथे द्यावा.</p>
-</section>
-
-<footer>
-<p>© <span id="year"></span> StoryMitra AI</p>
-<nav>
-<a href="#about">About Us</a>
-<a href="#contact">Contact Us</a>
-<a href="#privacy">Privacy Policy</a>
-</nav>
-</footer>
+<button class="secondary" onclick="clearHistory()">Clear History</button>
+</div>
 </main>
 
 <script>
-let currentStory="";
+const API_URL =
+"https://storymitra-ai-api.dhamebhagyashree89.workers.dev";
 
-function makeStory(){
-const topic=document.getElementById("topic").value.trim();
-const lang=document.getElementById("lang").value;
-if(!topic){alert("कृपया कथेचा विषय लिहा.");return;}
+let currentStory = "";
 
-const templates={
-Marathi:`एके काळी ${topic} या विषयावर एक सुंदर गोष्ट होती. एके दिवशी मोठी अडचण आली. छोट्या नायकाने धैर्याने विचार केला, मित्रांची मदत घेतली आणि प्रश्न सोडवला. सर्वजण आनंदी झाले.\n\nबोध: धैर्य आणि दयाळूपणा जग बदलू शकतात!`,
-English:`Once upon a time, there was a little hero in a story about ${topic}. One day, a big problem appeared. The hero stayed brave, helped friends, and found a clever solution.\n\nMoral: Courage and kindness matter!`,
-Hindi:`एक बार ${topic} के बारे में एक सुंदर कहानी थी। एक दिन बड़ी समस्या आई। छोटे नायक ने हिम्मत से काम लिया और दोस्तों की मदद से समस्या हल की।\n\nसीख: साहस और दया महत्वपूर्ण हैं!`
-};
+async function generateStory() {
+ const topic = document.getElementById("topic").value.trim();
+ const language = document.getElementById("language").value;
+ const style = document.getElementById("style").value;
+ const length = document.getElementById("length").value;
+ const button = document.getElementById("generate");
+ const status = document.getElementById("status");
 
-currentStory=templates[lang];
-document.getElementById("result").textContent=currentStory;
-document.getElementById("status").textContent="नमुना कथा तयार झाली.";
-document.getElementById("saveBtn").hidden=false;
+ if (!topic) {
+   alert("कृपया कथेचा विषय लिहा.");
+   return;
+ }
+
+ button.disabled = true;
+ status.textContent = "कथा तयार होत आहे... कृपया थांबा.";
+ document.getElementById("result").textContent = "";
+ document.getElementById("save").style.display = "none";
+
+ const prompt = `Write an original ${length} ${style} story in ${language} language about: ${topic}. Write naturally in the requested language.`;
+
+ try {
+   const response = await fetch(API_URL, {
+     method: "POST",
+     headers: {"Content-Type": "application/json"},
+     body: JSON.stringify({
+       topic: topic,
+       prompt: prompt,
+       story: prompt,
+       language: language,
+       style: style,
+       length: length
+     })
+   });
+
+   const data = await response.json();
+
+   if (!response.ok || data.success === false) {
+     throw new Error(data.error || data.message || "Story generation failed");
+   }
+
+   currentStory = data.story || data.text || "";
+
+   if (!currentStory) {
+     throw new Error("कथा मिळाली नाही. पुन्हा प्रयत्न करा.");
+   }
+
+   document.getElementById("result").textContent = currentStory;
+   document.getElementById("save").style.display = "inline-block";
+   status.textContent = "कथा यशस्वीपणे तयार झाली! 🎉";
+
+ } catch (error) {
+   status.textContent = "त्रुटी: " + error.message;
+   document.getElementById("result").textContent =
+     "कथा तयार झाली नाही. इंटरनेट आणि Cloudflare Worker तपासा.";
+ } finally {
+   button.disabled = false;
+ }
 }
 
-function getSaved(){
-try{return JSON.parse(localStorage.getItem("storymitraHistory")||"[]");}
-catch(e){return [];}
+function saveStory() {
+ if (!currentStory) return;
+
+ let stories = JSON.parse(localStorage.getItem("storymitra") || "[]");
+
+ stories.unshift({
+   id: Date.now(),
+   story: currentStory,
+   date: new Date().toLocaleString()
+ });
+
+ localStorage.setItem("storymitra", JSON.stringify(stories));
+ loadHistory();
+ alert("कथा Save झाली! ❤️");
 }
 
-function saveStory(){
-if(!currentStory)return;
-const items=getSaved();
-items.unshift({
-topic:document.getElementById("topic").value.trim(),
-lang:document.getElementById("lang").value,
-story:currentStory
-});
-localStorage.setItem("storymitraHistory",JSON.stringify(items.slice(0,30)));
-showHistory();
-document.getElementById("status").textContent="कथा या डिव्हाइसवर सेव्ह झाली.";
+function loadHistory() {
+ const stories = JSON.parse(localStorage.getItem("storymitra") || "[]");
+ const history = document.getElementById("history");
+
+ if (!stories.length) {
+   history.innerHTML = "<p>अजून कोणतीही कथा Save केलेली नाही.</p>";
+   return;
+ }
+
+ history.innerHTML = "";
+
+ stories.forEach(item => {
+   const div = document.createElement("div");
+   div.className = "item";
+
+   const date = document.createElement("p");
+   date.className = "small";
+   date.textContent = item.date;
+
+   const content = document.createElement("p");
+   content.textContent = item.story.slice(0, 180) + "...";
+
+   const open = document.createElement("button");
+   open.textContent = "कथा वाचा";
+   open.onclick = () => {
+     currentStory = item.story;
+     document.getElementById("result").textContent = item.story;
+     document.getElementById("save").style.display = "none";
+     window.scrollTo(0, 0);
+   };
+
+   div.append(date, content, open);
+   history.appendChild(div);
+ });
 }
 
-function showHistory(){
-const items=getSaved();
-const box=document.getElementById("history");
-box.replaceChildren();
-
-if(!items.length){
-box.textContent="अजून कोणतीही कथा सेव्ह केलेली नाही.";
-return;
+function clearHistory() {
+ if (confirm("सर्व Saved Stories Delete करायच्या आहेत का?")) {
+   localStorage.removeItem("storymitra");
+   loadHistory();
+ }
 }
 
-items.forEach((item,i)=>{
-const card=document.createElement("div");
-card.className="card";
-const title=document.createElement("h3");
-title.textContent=item.topic+" ("+item.lang+")";
-const story=document.createElement("p");
-story.textContent=item.story;
-const open=document.createElement("button");
-open.textContent="कथा उघडा";
-open.onclick=()=>{
-currentStory=item.story;
-document.getElementById("topic").value=item.topic;
-document.getElementById("lang").value=item.lang;
-document.getElementById("result").textContent=item.story;
-document.getElementById("saveBtn").hidden=false;
-window.location.hash="stories";
-};
-const del=document.createElement("button");
-del.textContent="ही कथा हटवा";
-del.onclick=()=>{
-const all=getSaved();
-all.splice(i,1);
-localStorage.setItem("storymitraHistory",JSON.stringify(all));
-showHistory();
-};
-card.append(title,story,open,del);
-box.append(card);
-});
-}
-
-function clearHistory(){
-if(confirm("सर्व सेव्ह केलेल्या कथा हटवायच्या आहेत का?")){
-localStorage.removeItem("storymitraHistory");
-showHistory();
-}
-}
-
-document.getElementById("year").textContent=new Date().getFullYear();
-showHistory();
+loadHistory();
 </script>
 </body>
 </html>
