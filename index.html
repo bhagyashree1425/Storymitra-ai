@@ -251,11 +251,19 @@ loadHistory();
 
     img.src = `data:${data.mimeType || "image/jpeg"};base64,${data.imageBase64}`;
     img.style.display = "block";
+   document.getElementById("downloadImage").style.display = "inline-block";
     status.textContent = "Image तयार झाली! 🎉";
 
   } catch (error) {
     status.textContent = error.message;
   }
+}
+ function downloadGeneratedImage() {
+  const img = document.getElementById("generatedImage");
+  const link = document.createElement("a");
+  link.href = img.src;
+  link.download = "StoryMitra-Image.png";
+  link.click();
 }
  </script>
  <div class="card">
@@ -271,7 +279,9 @@ loadHistory();
 
   <img id="generatedImage"
     style="display:none; width:100%; margin-top:15px; border-radius:12px;">
-
+<button id="downloadImage" onclick="downloadGeneratedImage()" style="display:none;">
+  Download Image
+</button>
 </div>
 </body>
 </html>
